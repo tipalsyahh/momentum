@@ -1,25 +1,74 @@
-document.addEventListener("DOMContentLoaded", function () {
-  // ============ 1. DARK / LIGHT MODE TOGGLE ============
-  const themeBtn = document.querySelector(".btn-theme");
-  const rootEl = document.documentElement;
-  const savedTheme = localStorage.getItem("lp_theme");
+// ============ 1. DARK / LIGHT MODE TOGGLE ============
+  (function () {
+    const rootEl = document.documentElement;
+    const bodyEl = document.body;
+    const savedTheme = localStorage.getItem("lp_theme");
 
-  if (savedTheme === "dark") {
-    rootEl.setAttribute("data-theme", "dark");
-  }
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const isDark = rootEl.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        rootEl.removeAttribute("data-theme");
-        localStorage.setItem("lp_theme", "light");
-      } else {
+    function applyTheme(theme) {
+      if (theme === "dark") {
         rootEl.setAttribute("data-theme", "dark");
-        localStorage.setItem("lp_theme", "dark");
+        bodyEl.setAttribute("data-theme", "dark");
+        bodyEl.classList.add("dark", "dark-mode");
+      } else {
+        rootEl.removeAttribute("data-theme");
+        bodyEl.removeAttribute("data-theme");
+        bodyEl.classList.remove("dark", "dark-mode");
       }
+    }
+
+    // Terapkan tema tersimpan saat halaman dimuat
+    if (savedTheme === "dark") {
+      applyTheme("dark");
+    }
+
+    // Cari tombol yang sudah ada di HTML
+    let themeBtns = document.querySelectorAll(
+      "#themeToggle, .btn-theme, .theme-toggle, [data-theme-toggle]"
+    );
+
+    // Jika tombol belum ada di HTML, otomatis sisipkan ke .header-actions
+    if (!themeBtns.length) {
+      const headerActions = document.querySelector(".header-actions");
+      if (headerActions) {
+        const autoBtn = document.createElement("button");
+        autoBtn.type = "button";
+        autoBtn.id = "themeToggle";
+        autoBtn.className = "btn-theme";
+        autoBtn.setAttribute("aria-label", "Ganti tema gelap atau terang");
+        autoBtn.title = "Ganti Tema";
+        autoBtn.innerHTML = `
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        `;
+        headerActions.prepend(autoBtn);
+        themeBtns = [autoBtn];
+      }
+    }
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const isDark =
+          rootEl.getAttribute("data-theme") === "dark" ||
+          bodyEl.classList.contains("dark");
+        const nextTheme = isDark ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem("lp_theme", nextTheme);
+      });
     });
-  }
+  })();
 
   // ============ 2. MENU MOBILE & CENTER ACTIVE NAV ============
   const menuToggle = document.getElementById("menuToggle");
