@@ -172,3 +172,46 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 });
+
+// ============ FLOATING TANGGAL & JAM REALTIME + DOCK DI ATAS FOOTER ============
+  (function () {
+    const dtBox = document.getElementById("floatingDatetime");
+    const dtWrap = document.getElementById("floatingDatetimeWrap");
+    const footer = document.querySelector(".footer");
+
+    if (!dtBox || !dtWrap) return;
+
+    function pad(n) {
+      return n < 10 ? "0" + n : n;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const d = pad(now.getDate());
+      const m = pad(now.getMonth() + 1);
+      const y = now.getFullYear();
+      const h = pad(now.getHours());
+      const min = pad(now.getMinutes());
+      const s = pad(now.getSeconds());
+      dtBox.textContent = `${d}/${m}/${y} - ${h}:${min}:${s}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function checkFooterCollision() {
+      if (!footer) return;
+      const footerTop = footer.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (footerTop <= windowHeight) {
+        dtBox.classList.add("is-docked");
+      } else {
+        dtBox.classList.remove("is-docked");
+      }
+    }
+
+    window.addEventListener("scroll", checkFooterCollision, { passive: true });
+    window.addEventListener("resize", checkFooterCollision, { passive: true });
+    checkFooterCollision();
+  })();

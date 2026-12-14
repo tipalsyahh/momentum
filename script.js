@@ -1,74 +1,5 @@
-// ============ 1. DARK / LIGHT MODE TOGGLE ============
-  (function () {
-    const rootEl = document.documentElement;
-    const bodyEl = document.body;
-    const savedTheme = localStorage.getItem("lp_theme");
-
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        rootEl.setAttribute("data-theme", "dark");
-        bodyEl.setAttribute("data-theme", "dark");
-        bodyEl.classList.add("dark", "dark-mode");
-      } else {
-        rootEl.removeAttribute("data-theme");
-        bodyEl.removeAttribute("data-theme");
-        bodyEl.classList.remove("dark", "dark-mode");
-      }
-    }
-
-    // Terapkan tema tersimpan saat halaman dimuat
-    if (savedTheme === "dark") {
-      applyTheme("dark");
-    }
-
-    // Cari tombol yang sudah ada di HTML
-    let themeBtns = document.querySelectorAll(
-      "#themeToggle, .btn-theme, .theme-toggle, [data-theme-toggle]"
-    );
-
-    // Jika tombol belum ada di HTML, otomatis sisipkan ke .header-actions
-    if (!themeBtns.length) {
-      const headerActions = document.querySelector(".header-actions");
-      if (headerActions) {
-        const autoBtn = document.createElement("button");
-        autoBtn.type = "button";
-        autoBtn.id = "themeToggle";
-        autoBtn.className = "btn-theme";
-        autoBtn.setAttribute("aria-label", "Ganti tema gelap atau terang");
-        autoBtn.title = "Ganti Tema";
-        autoBtn.innerHTML = `
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-        `;
-        headerActions.prepend(autoBtn);
-        themeBtns = [autoBtn];
-      }
-    }
-
-    themeBtns.forEach((btn) => {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-        const isDark =
-          rootEl.getAttribute("data-theme") === "dark" ||
-          bodyEl.classList.contains("dark");
-        const nextTheme = isDark ? "light" : "dark";
-        applyTheme(nextTheme);
-        localStorage.setItem("lp_theme", nextTheme);
-      });
-    });
-  })();
+document.addEventListener("DOMContentLoaded", function () {
+  
 
   // ============ 2. MENU MOBILE & CENTER ACTIVE NAV ============
   const menuToggle = document.getElementById("menuToggle");
@@ -400,24 +331,57 @@
 
   // ============ 8. LATEST STRIP CAROUSEL (BERITA TERKINI) ============
   (function () {
-    const track = document.getElementById("latestCardsTrack");
-    const prevBtn = document.getElementById("latestPrevBtn");
-    const nextBtn = document.getElementById("latestNextBtn");
+    function smoothScrollTrack(el, targetLeft, duration) {
+      const startLeft = el.scrollLeft;
+      const distance = targetLeft - startLeft;
+      let startTime = null;
 
-    if (track && prevBtn && nextBtn) {
-      const getScrollAmount = () => {
-        const firstCard = track.querySelector(".latest-slide-card");
-        return firstCard ? (firstCard.offsetWidth + 20) * 2 : 450;
-      };
-
-      prevBtn.addEventListener("click", () => {
-        track.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
-      });
-
-      nextBtn.addEventListener("click", () => {
-        track.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
-      });
+      function step(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.scrollLeft = startLeft + distance * ease;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
     }
+
+    document.addEventListener("click", function (e) {
+      const prevBtn = e.target.closest("#latestPrevBtn, .latest-arrow-prev");
+      const nextBtn = e.target.closest("#latestNextBtn, .latest-arrow-next");
+      if (!prevBtn && !nextBtn) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const track = document.getElementById("latestCardsTrack");
+      if (!track) return;
+
+      const firstCard = track.querySelector(".latest-slide-card");
+      if (!firstCard) return;
+
+      const direction = nextBtn ? 1 : -1;
+      const gap = 20;
+      const stepWidth = (firstCard.offsetWidth + gap) * 2;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      if (maxScroll <= 5) return;
+
+      let target = track.scrollLeft + direction * stepWidth;
+
+      if (direction > 0 && track.scrollLeft >= maxScroll - 10) {
+        target = 0;
+      } else if (direction < 0 && track.scrollLeft <= 10) {
+        target = maxScroll;
+      } else {
+        target = Math.max(0, Math.min(maxScroll, target));
+      }
+
+      smoothScrollTrack(track, target, 380);
+    });
   })();
 
   // ============ 9. SCROLL PROGRESS, TO TOP & REVEAL ANIMATION ============
@@ -519,3 +483,46 @@
     targets.forEach((el) => io.observe(el));
   })();
 });
+
+// ============ FLOATING TANGGAL & JAM REALTIME + DOCK DI ATAS FOOTER ============
+  (function () {
+    const dtBox = document.getElementById("floatingDatetime");
+    const dtWrap = document.getElementById("floatingDatetimeWrap");
+    const footer = document.querySelector(".footer");
+
+    if (!dtBox || !dtWrap) return;
+
+    function pad(n) {
+      return n < 10 ? "0" + n : n;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const d = pad(now.getDate());
+      const m = pad(now.getMonth() + 1);
+      const y = now.getFullYear();
+      const h = pad(now.getHours());
+      const min = pad(now.getMinutes());
+      const s = pad(now.getSeconds());
+      dtBox.textContent = `${d}/${m}/${y} - ${h}:${min}:${s}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function checkFooterCollision() {
+      if (!footer) return;
+      const footerTop = footer.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (footerTop <= windowHeight) {
+        dtBox.classList.add("is-docked");
+      } else {
+        dtBox.classList.remove("is-docked");
+      }
+    }
+
+    window.addEventListener("scroll", checkFooterCollision, { passive: true });
+    window.addEventListener("resize", checkFooterCollision, { passive: true });
+    checkFooterCollision();
+  })();
