@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Momentum" />
+    <title>Detail Berita - Harian Momentum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="detail.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container header-content">
+        <a href="index.html"
+          ><img src="logo_momentum.png" alt="Harian Momentum" class="logo"
+        /></a>
+        <form class="search-box" id="searchForm">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Berita apa yang ingin anda baca hari ini?"
+          />
+          <button type="submit">CARI</button>
+        </form>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn-theme"
+            id="themeToggle"
+            aria-label="Ganti tema gelap atau terang"
+            title="Ganti Tema"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+
+          <a href="#" class="btn-masuk" aria-label="Masuk">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M6.2 18.5c1.3-2.2 3.4-3.3 5.8-3.3s4.5 1.1 5.8 3.3" />
+            </svg>
+            <span>Masuk</span>
+          </a>
+          <button class="btn-menu-mobile" id="btnMenu" aria-label="Buka menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DRAWER MENU HP -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Menu">
+      <div class="drawer-head">
+        <h3>Menu</h3>
+        <button class="drawer-close" id="drawerClose" aria-label="Tutup menu">
+          ✕
+        </button>
+      </div>
+      <form class="drawer-search" id="drawerSearchForm">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input
+          type="text"
+          id="drawerSearchInput"
+          placeholder="Mau cari berita apa?"
+        />
+      </form>
+      <nav class="drawer-body">
+        <ul class="drawer-list">
+          <li><a href="index.html">Berita Utama</a></li>
+          <li><a href="index.html#terkini">Terkini</a></li>
+          <li><a href="index.html#berita-pilihan">Terpopuler</a></li>
+          <li><a href="index.html#ragam">Ragam</a></li>
+          <li><a href="index.html#sorotan">Sorotan</a></li>
+          <li><a href="index.html#berita-pilihan">Pilihan</a></li>
+          <li><a href="index.html#foto">Foto Pilihan</a></li>
+        </ul>
+        <ul class="drawer-list">
+          <li><a href="index.html?kategori=Politik">Politik</a></li>
+          <li><a href="index.html?kategori=Nasional">Nasional</a></li>
+          <li><a href="index.html?kategori=Daerah">Daerah</a></li>
+          <li><a href="index.html?kategori=Ekonomi">Ekonomi</a></li>
+          <li><a href="index.html?kategori=Pendidikan">Pendidikan</a></li>
+          <li><a href="index.html?kategori=Teknologi">Teknologi</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container nav-content">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="index.html?kategori=Politik" data-cat="Politik">Politik</a>
+          </li>
+          <li>
+            <a href="index.html?kategori=Nasional" data-cat="Nasional"
+              >Nasional</a
+            >
+          </li>
+          <li>
+            <a href="index.html?kategori=Daerah" data-cat="Daerah">Daerah</a>
+          </li>
+          <li>
+            <a href="index.html?kategori=Ekonomi" data-cat="Ekonomi">Ekonomi</a>
+          </li>
+          <li>
+            <a href="index.html?kategori=Pendidikan" data-cat="Pendidikan"
+              >Pendidikan</a
+            >
+          </li>
+          <li>
+            <a href="index.html?kategori=Teknologi" data-cat="Teknologi"
+              >Teknologi</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- KONTEN UTAMA DETAIL BERITA -->
+    <main class="container main-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="index.html?kategori=Daerah" id="bcCat">Daerah</a>
+        <span>›</span>
+        <span class="bc-current" id="bcTitle">Detail Berita</span>
+      </div>
+
+      <section class="detail-grid">
+        <!-- KOLOM KIRI: ARTIKEL -->
+        <div class="detail-main-col">
+          <article class="article">
+            <span class="cat-pill" id="aCat">DAERAH</span>
+            <h1 id="aTitle">
+              Pemprov Lampung Percepat Pembangunan Infrastruktur Strategis dan
+              Konektivitas Antarwilayah
+            </h1>
+
+            <div class="meta">
+              <span>Oleh <b id="aAuthor">Redaksi Momentum</b></span>
+              <span id="aDate">Senin, 14 Desember 2026 • 19:30 WIB</span>
+              <span id="aViews">1.420 kali dibaca</span>
+            </div>
+
+            <figure class="article-img">
+              <img
+                id="aImg"
+                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1000"
+                alt="Ilustrasi Berita"
+              />
+            </figure>
+            <p class="caption" id="aCaption">
+              Suasana peninjauan proyek peningkatan ruas jalan penghubung sentra
+              ekonomi dan kawasan distribusi logistik di Lampung. (Foto: Dok.
+              Harian Momentum)
+            </p>
+
+            <div class="article-body" id="aBody">
+              <p>
+                <strong>BANDAR LAMPUNG, Harian Momentum</strong> — Pemerintah
+                Provinsi Lampung terus memacu penyelesaian sejumlah proyek
+                infrastruktur strategis guna memperkuat konektivitas antarwilayah
+                serta menekan biaya distribusi logistik komoditas unggulan
+                daerah.
+              </p>
+              <p>
+                Program prioritas tersebut difokuskan pada perbaikan ruas jalan
+                penghubung sentra produksi pertanian, perikanan, hingga akses
+                menuju kawasan industri dan pelabuhan. Langkah ini diharapkan
+                mampu menjaga stabilitas harga sekaligus mendorong pertumbuhan
+                ekonomi masyarakat di kabupaten dan kota.
+              </p>
+
+              <blockquote>
+                “Konektivitas yang baik adalah kunci utama pemerataan ekonomi.
+                Dengan akses jalan yang mantap, hasil panen petani dan produk
+                UMKM dapat terserap pasar lebih cepat dengan biaya angkut yang
+                efisien.”
+              </blockquote>
+
+              <p>
+                Selain pengerjaan fisik jalan dan jembatan, pengawasan mutu
+                konstruksi juga diperketat agar daya tahan infrastruktur tetap
+                optimal menghadapi tingginya mobilitas kendaraan logistik dan
+                cuaca ekstrem.
+              </p>
+              <p>
+                Pemerintah daerah juga mengajak seluruh elemen masyarakat untuk
+                turut mengawal proses pembangunan serta menjaga fasilitas publik
+                yang telah selesai dibangun agar manfaatnya dapat dirasakan
+                dalam jangka panjang.
+              </p>
+            </div>
+
+            <div class="article-credits">
+              <span><b>Editor:</b> Tim Redaksi Momentum</span>
+              <span><b>Sumber:</b> Liputan Khusus</span>
+            </div>
+
+            <!-- TAGS BERITA -->
+            <div class="article-tags" id="aTags">
+              <span class="tags-label">Topik:</span>
+              <a href="index.html?cari=Lampung" class="tag-chip">#Lampung</a>
+              <a href="index.html?cari=Infrastruktur" class="tag-chip"
+                >#Infrastruktur</a
+              >
+              <a href="index.html?cari=Pemprov" class="tag-chip"
+                >#Pemprov Lampung</a
+              >
+              <a href="index.html?cari=Ekonomi" class="tag-chip"
+                >#Ekonomi Daerah</a
+              >
+            </div>
+
+            <!-- SHARE BAR -->
+            <div class="share">
+              <span class="share-label">Bagikan:</span>
+              <a
+                href="#"
+                id="shWa"
+                style="background: #25d366"
+                aria-label="WhatsApp"
+                title="Bagikan ke WhatsApp"
+                >WA</a
+              >
+              <a
+                href="#"
+                id="shFb"
+                style="background: #3b5998"
+                aria-label="Facebook"
+                title="Bagikan ke Facebook"
+                >f</a
+              >
+              <a
+                href="#"
+                id="shX"
+                style="background: #111"
+                aria-label="X"
+                title="Bagikan ke X"
+                >X</a
+              >
+              <button
+                type="button"
+                id="shCopy"
+                style="background: var(--blue)"
+                aria-label="Salin tautan"
+                title="Salin tautan"
+              >
+                🔗
+              </button>
+              <span class="copy-toast" id="copyToast">Tautan disalin!</span>
+            </div>
+          </article>
+
+          <!-- BERITA LAINNYA -->
+          <section class="more-news-section">
+            <div class="more-news-head">
+              <h2>BERITA LAINNYA</h2>
+            </div>
+
+            <div class="more-news-list" id="moreNewsList">
+              <a href="detail.html?id=1" class="more-news-item">
+                <div class="more-news-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=600"
+                    alt="Tangis Dan Doa Untuk Punch"
+                  />
+                </div>
+                <div class="more-news-body">
+                  <span class="more-news-date">Minggu | 13/12/2026</span>
+                  <h3>
+                    Tangis Dan Doa Untuk Punch, Bayi Monyet Yang Kisahnya
+                    Menarik Perhatian Dunia
+                  </h3>
+                </div>
+              </a>
+
+              <a href="detail.html?id=2" class="more-news-item">
+                <div class="more-news-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"
+                    alt="Di Depan Pengusaha AS"
+                  />
+                </div>
+                <div class="more-news-body">
+                  <span class="more-news-date">Senin | 14/12/2026</span>
+                  <h3>
+                    Di Depan Pengusaha AS, Prabowo Klaim Indonesia Kantongi
+                    Komitmen Investasi Lebih
+                  </h3>
+                </div>
+              </a>
+
+              <a href="detail.html?id=3" class="more-news-item">
+                <div class="more-news-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600"
+                    alt="Hujan 6 Gol Di Etihad"
+                  />
+                </div>
+                <div class="more-news-body">
+                  <span class="more-news-date">Minggu | 13/12/2026</span>
+                  <h3>
+                    Hujan 6 Gol Di Etihad, Liverpool Vs Leeds United 0-0
+                  </h3>
+                </div>
+              </a>
+
+              <a href="detail.html?id=4" class="more-news-item">
+                <div class="more-news-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600"
+                    alt="Update Helikopter Jatuh Di Ciwidey"
+                  />
+                </div>
+                <div class="more-news-body">
+                  <span class="more-news-date">Minggu | 13/12/2026</span>
+                  <h3>
+                    Update Helikopter Jatuh Di Ciwidey: 6 Prajurit TNI Gugur,
+                    Ini Nama-Namanya
+                  </h3>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- KOLOM KANAN: SIDEBAR TERPOPULER -->
+        <aside class="detail-sidebar">
+          <div class="trending-widget-box">
+            <div class="trending-widget-head">
+              <div class="trending-widget-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+              <div>
+                <h2>Terpopuler</h2>
+                <small>PALING BANYAK DIBACA</small>
+              </div>
+            </div>
+
+            <a href="detail.html?id=101" class="trending-rank-item">
+              <span class="trending-rank-num">1</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>POLITIK</span>
+                  <em>4.820 dibaca</em>
+                </div>
+                <h4>
+                  Dinamika Pembahasan Kebijakan Strategis Daerah Menjelang Awal
+                  Tahun
+                </h4>
+                <div class="trending-rank-bar"><i style="--w: 100%"></i></div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=102" class="trending-rank-item">
+              <span class="trending-rank-num">2</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>EKONOMI</span>
+                  <em>3.910 dibaca</em>
+                </div>
+                <h4>
+                  Harga Komoditas Pangan di Pasar Tradisional Bandar Lampung
+                  Terpantau Stabil
+                </h4>
+                <div class="trending-rank-bar"><i style="--w: 82%"></i></div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=103" class="trending-rank-item">
+              <span class="trending-rank-num">3</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>DAERAH</span>
+                  <em>3.250 dibaca</em>
+                </div>
+                <h4>
+                  Pengembangan Destinasi Wisata Pesisir Lampung Selatan Tarik
+                  Minat Wisatawan
+                </h4>
+                <div class="trending-rank-bar"><i style="--w: 68%"></i></div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=104" class="trending-rank-item is-outline">
+              <span class="trending-rank-num">4</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>PENDIDIKAN</span>
+                  <em>2.640 dibaca</em>
+                </div>
+                <h4>
+                  Perguruan Tinggi di Lampung Perkuat Kolaborasi Riset Terapan
+                  Berbasis Digital
+                </h4>
+                <div class="trending-rank-bar"><i style="--w: 55%"></i></div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=105" class="trending-rank-item is-outline">
+              <span class="trending-rank-num">5</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>TEKNOLOGI</span>
+                  <em>2.190 dibaca</em>
+                </div>
+                <h4>
+                  Digitalisasi Layanan Publik Pemda Mempermudah Akses
+                  Administrasi Warga
+                </h4>
+                <div class="trending-rank-bar"><i style="--w: 44%"></i></div>
+              </div>
+            </a>
+
+            <a href="index.html#berita-pilihan" class="trending-widget-cta">
+              LIHAT SEMUA TERPOPULER <span>→</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="tentang">
+      <div class="container footer-inner">
+        <div class="ft-top">
+          <div class="ft-brand">
+            <img
+              src="logo_momentum.png"
+              alt="Harian Momentum"
+              class="footer-logo"
+            />
+            <p class="footer-about">
+              Harian Momentum merupakan media informasi yang menyajikan
+              perkembangan politik, pemerintahan, ekonomi, dan pembangunan untuk
+              masyarakat.
+            </p>
+          </div>
+          <ul class="ft-col" id="redaksi">
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#redaksi">Redaksi</a></li>
+            <li><a href="#kode-etik">Kode Etik</a></li>
+            <li><a href="#karir">Karir</a></li>
+            <li><a href="#sitemap">Sitemap</a></li>
+          </ul>
+          <ul class="ft-col">
+            <li><a href="#pedoman">Pedoman Media Siber</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="#pengaduan">Form Pengaduan</a></li>
+            <li><a href="#koreksi">Hak Jawab dan Koreksi Berita</a></li>
+            <li><a href="#disclaimer">Disclaimer</a></li>
+          </ul>
+          <div class="ft-support">
+            <h4>Support</h4>
+            <div class="ft-support-box">
+              <svg
+                class="footer-badge"
+                viewBox="0 0 48 56"
+                aria-label="Trusted"
+              >
+                <path
+                  d="M24 2 4 10v16c0 14 9 24 20 28 11-4 20-14 20-28V10z"
+                  fill="#2f5bea"
+                />
+                <path
+                  d="M15 28l7 7 12-14"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span
+                >Ada masukan atau koreksi?
+                <a href="#kontak">Hubungi Redaksi</a></span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="ft-bottom" id="kontak">
+          <div class="copyright">
+            Copyright © 2026 Harian Momentum. All Right Reserved.
+          </div>
+          <div class="social-icons">
+            <a href="#" style="background: #111" aria-label="X">X</a>
+            <a href="#" style="background: #e1306c" aria-label="Instagram"
+              >IG</a
+            >
+            <a href="#" style="background: #000" aria-label="TikTok">♪</a>
+            <a href="#" style="background: #3b5998" aria-label="Facebook">f</a>
+            <a href="#" style="background: #ff0000" aria-label="YouTube">▶</a>
+            <a href="#" style="background: #25d366" aria-label="WhatsApp">WA</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="detail.js"></script>
+  </body>
+</html>

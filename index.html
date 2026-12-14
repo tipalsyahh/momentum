@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Momentum" />
+  <title>Momentum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Inisialisasi Tema Sebelum Render (Mencegah Kedipan Putih) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("momentum-theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html">
+        <img src="logo_momentum.png" alt="Harian Momentum" class="logo" />
+      </a>
+
+      <form class="search-box" id="searchForm">
+        <input type="text" id="searchInput" placeholder="Berita apa yang ingin anda baca hari ini?" />
+        <button type="submit">CARI</button>
+      </form>
+
+      <div class="header-actions">
+        <!-- TOMBOL DARK / LIGHT MODE -->
+        <button type="button" class="btn-theme" id="themeToggle" aria-label="Ubah tema gelap/terang" title="Ganti Tema">
+          <!-- Ikon Bulan (Light Mode aktif) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Ikon Matahari (Dark Mode aktif) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <a href="#" class="btn-masuk" aria-label="Masuk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="10" r="3" />
+            <path d="M6.2 18.5c1.3-2.2 3.4-3.3 5.8-3.3s4.5 1.1 5.8 3.3" />
+          </svg>
+          <span>Masuk</span>
+        </a>
+
+        <!-- tombol menu tampil di hp -->
+        <button class="btn-menu-mobile" id="btnMenu" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAWER MENU HP -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer-head">
+      <h3>Menu</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Tutup menu">
+        ✕
+      </button>
+    </div>
+
+    <form class="drawer-search" id="drawerSearchForm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-4-4" />
+      </svg>
+      <input type="text" id="drawerSearchInput" placeholder="Mau cari berita apa?" />
+    </form>
+
+    <nav class="drawer-body">
+      <ul class="drawer-list">
+        <li><a href="#berita" data-filter="Semua">Berita Utama</a></li>
+        <li><a href="#terkini">Terkini</a></li>
+        <li><a href="#pilihan-utama">Terpopuler</a></li>
+        <li><a href="#ragam">Ragam</a></li>
+        <li><a href="#sorotan">Sorotan</a></li>
+        <li><a href="#pilihan-utama">Pilihan</a></li>
+        <li><a href="#foto">Foto Pilihan</a></li>
+      </ul>
+      <ul class="drawer-list">
+        <li><a href="#berita" data-filter="Politik">Politik</a></li>
+        <li><a href="#berita" data-filter="Nasional">Nasional</a></li>
+        <li><a href="#berita" data-filter="Daerah">Daerah</a></li>
+        <li><a href="#berita" data-filter="Ekonomi">Ekonomi</a></li>
+        <li><a href="#berita" data-filter="Pendidikan">Pendidikan</a></li>
+        <li><a href="#berita" data-filter="Teknologi">Teknologi</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <span class="nav-brand-mobile">MENU</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        ☰
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#berita" data-filter="Politik">Politik</a></li>
+        <li><a href="#berita" data-filter="Nasional">Nasional</a></li>
+        <li><a href="#berita" data-filter="Daerah">Daerah</a></li>
+        <li><a href="#berita" data-filter="Ekonomi">Ekonomi</a></li>
+        <li><a href="#berita" data-filter="Pendidikan">Pendidikan</a></li>
+        <li><a href="#berita" data-filter="Teknologi">Teknologi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- HEADLINE & TERPOPULER -->
+    <section class="hero-lead-section">
+      <div class="hero-lead-kicker">Laporan Utama &amp; Headline</div>
+      <h2 class="hero-lead-heading">Sorotan Utama Hari Ini</h2>
+
+      <div class="hero-lead-layout">
+        <!-- KOLOM KIRI: Slider Headline & Berita Utama -->
+        <div class="hero-lead-primary">
+          <!-- SLIDER HEADLINE -->
+          <div class="hero-carousel-stage" id="heroLeadSlider">
+            <a href="detail.html?id=1" class="hero-carousel-slide is-active">
+              <div class="hero-slide-meta-top">
+                <span class="hero-cat-badge">Nasional</span>
+                <i class="hero-meta-dot"></i>
+                <span>Jakarta</span>
+              </div>
+              <h1 class="hero-slide-title">
+                Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan Kesejahteraan Masyarakat
+              </h1>
+              <div class="hero-slide-content">
+                <div class="hero-slide-media">
+                  <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200"
+                    alt="Pemerataan pembangunan" />
+                </div>
+                <div class="hero-slide-summary">
+                  <p class="hero-slide-excerpt">
+                    MOMENTUM-- Berbagai program strategis terus disiapkan untuk mempercepat pembangunan infrastruktur
+                    dan meningkatkan kualitas hidup masyarakat di seluruh daerah. Pemerintah menegaskan pemerataan
+                    menjadi prioritas utama tahun ini...
+                  </p>
+                  <div class="hero-slide-meta-bottom">
+                    <b>Redaksi Momentum</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      1 jam lalu
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      312
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=2" class="hero-carousel-slide">
+              <div class="hero-slide-meta-top">
+                <span class="hero-cat-badge">Daerah</span>
+                <i class="hero-meta-dot"></i>
+                <span>Lampung</span>
+              </div>
+              <h1 class="hero-slide-title">
+                Kolaborasi Pemerintah dan Masyarakat Jadi Kunci Kemajuan Daerah
+              </h1>
+              <div class="hero-slide-content">
+                <div class="hero-slide-media">
+                  <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200" alt="Kolaborasi" />
+                </div>
+                <div class="hero-slide-summary">
+                  <p class="hero-slide-excerpt">
+                    MOMENTUM-- Pemerintah bersama warga menyusun langkah bersama untuk mempercepat pemerataan
+                    pembangunan, mulai dari infrastruktur dasar hingga layanan publik yang lebih mudah dijangkau...
+                  </p>
+                  <div class="hero-slide-meta-bottom">
+                    <b>Redaksi Momentum</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      3 jam lalu
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      268
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=5" class="hero-carousel-slide">
+              <div class="hero-slide-meta-top">
+                <span class="hero-cat-badge">Teknologi</span>
+                <i class="hero-meta-dot"></i>
+                <span>Nasional</span>
+              </div>
+              <h1 class="hero-slide-title">
+                Transformasi Digital Dinilai Penting untuk Mendukung Pelayanan Publik
+              </h1>
+              <div class="hero-slide-content">
+                <div class="hero-slide-media">
+                  <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200"
+                    alt="Transformasi digital" />
+                </div>
+                <div class="hero-slide-summary">
+                  <p class="hero-slide-excerpt">
+                    MOMENTUM-- Perkembangan teknologi membuka peluang bagi peningkatan pelayanan dan efisiensi
+                    pemerintahan. Digitalisasi dinilai mampu memangkas birokrasi dan mempercepat layanan...
+                  </p>
+                  <div class="hero-slide-meta-bottom">
+                    <b>Redaksi Momentum</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      5 jam lalu
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      205
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- KONTROL SLIDER -->
+          <div class="hero-carousel-nav">
+            <div class="hero-carousel-dots" id="heroLeadDots"></div>
+            <div class="hero-carousel-btns">
+              <button type="button" id="heroLeadPrev" aria-label="Sebelumnya">‹</button>
+              <button type="button" id="heroLeadNext" aria-label="Berikutnya">›</button>
+            </div>
+          </div>
+
+          <!-- BERITA UTAMA -->
+          <div class="hero-featured-block">
+            <div class="hero-featured-header">
+              <h3>BERITA UTAMA</h3>
+              <span>Pilihan redaksi</span>
+            </div>
+
+            <div class="hero-featured-list">
+              <a href="detail.html?id=16" class="hero-featured-item">
+                <div class="hero-featured-info">
+                  <span class="hero-featured-cat">Politik • Lampung</span>
+                  <h4>
+                    Keterbukaan Informasi Publik Didorong untuk Perkuat Tata Kelola
+                  </h4>
+                  <div class="hero-featured-meta">
+                    <b>Redaksi</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      9 Des 2026
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      142
+                    </span>
+                  </div>
+                </div>
+                <div class="hero-featured-thumb">
+                  <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400" alt="" />
+                </div>
+              </a>
+
+              <a href="detail.html?id=7" class="hero-featured-item">
+                <div class="hero-featured-info">
+                  <span class="hero-featured-cat">Pendidikan • Lampung</span>
+                  <h4>
+                    Peningkatan Kualitas Pendidikan Jadi Perhatian Berbagai Pihak
+                  </h4>
+                  <div class="hero-featured-meta">
+                    <b>Redaksi</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      8 Des 2026
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      109
+                    </span>
+                  </div>
+                </div>
+                <div class="hero-featured-thumb">
+                  <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400" alt="" />
+                </div>
+              </a>
+
+              <a href="detail.html?id=8" class="hero-featured-item">
+                <div class="hero-featured-info">
+                  <span class="hero-featured-cat">Daerah • Bandar Lampung</span>
+                  <h4>
+                    Penataan Kawasan Perkotaan Didorong Ciptakan Lingkungan Nyaman
+                  </h4>
+                  <div class="hero-featured-meta">
+                    <b>Redaksi</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      8 Des 2026
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      95
+                    </span>
+                  </div>
+                </div>
+                <div class="hero-featured-thumb">
+                  <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=400" alt="" />
+                </div>
+              </a>
+
+              <a href="detail.html?id=9" class="hero-featured-item">
+                <div class="hero-featured-info">
+                  <span class="hero-featured-cat">Ekonomi • Lampung</span>
+                  <h4>
+                    Pelaku Usaha Lokal Didorong Manfaatkan Peluang Ekonomi Digital
+                  </h4>
+                  <div class="hero-featured-meta">
+                    <b>Redaksi</b>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      7 Des 2026
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      211
+                    </span>
+                  </div>
+                </div>
+                <div class="hero-featured-thumb">
+                  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400" alt="" />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Terpopuler + Banner Poster Lokal -->
+        <aside class="hero-lead-sidebar">
+          <div class="trending-widget-box">
+            <div class="trending-widget-head">
+              <span class="trending-widget-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 17l6-6 4 4 8-8" />
+                  <path d="M15 7h6v6" />
+                </svg>
+              </span>
+              <div>
+                <h2>Terpopuler</h2>
+                <small>PALING BANYAK DIBACA</small>
+              </div>
+            </div>
+
+            <a href="detail.html?id=11" class="trending-rank-item">
+              <span class="trending-rank-num">1</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>Infrastruktur</span>
+                  <em>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    649
+                  </em>
+                </div>
+                <h4>Program Pembangunan Infrastruktur Jadi Sorotan Masyarakat</h4>
+                <div class="trending-rank-bar"><i style="--w: 100%"></i></div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=12" class="trending-rank-item">
+              <span class="trending-rank-num">2</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>Daerah</span>
+                  <em>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    528
+                  </em>
+                </div>
+                <h4>Peran Generasi Muda dalam Mendorong Kemajuan Daerah</h4>
+                <div class="trending-rank-bar"><i style="--w: 81%"></i></div>
+              </div>
+            </a>
+
+            <a href="detail.html?id=13" class="trending-rank-item">
+              <span class="trending-rank-num">3</span>
+              <div>
+                <div class="trending-rank-meta">
+                  <span>Ekonomi</span>
+                  <em>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    501
+                  </em>
+                </div>
+                <h4>Digitalisasi Jadi Peluang Baru untuk Pertumbuhan Ekonomi</h4>
+                <div class="trending-rank-bar"><i style="--w: 77%"></i></div>
+              </div>
+            </a>
+
+            <a href="#berita" data-filter="Semua" class="trending-widget-cta">
+              LIHAT SELENGKAPNYA <span>→</span>
+            </a>
+          </div>
+
+          <!-- GAMBAR POSTER / BANNER LOKAL DI KANAN BAWAH -->
+          <a href="#" class="hero-sidebar-poster">
+            <img src="img/WhatsApp Image 2026-12-14 at 09.16.15.jpeg" alt="Informasi Layanan Masyarakat" />
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BERITA TERBARU -->
+    <section class="news-full">
+      <div class="news-main" id="berita">
+        <div class="section-heading">
+          <h2>BERITA TERBARU</h2>
+          <a href="#berita" data-filter="Semua">LIHAT SEMUA →</a>
+        </div>
+        <div class="search-message" id="searchMessage"></div>
+        <div class="news-list" id="newsGrid">
+          <a href="detail.html?id=16" class="news-item" data-cat="Politik">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=500" alt="Keterbukaan informasi" />
+            <div class="news-info">
+              <span class="cat">Politik</span>
+              <h3>
+                Keterbukaan Informasi Publik Didorong untuk Perkuat Tata
+                Kelola Pemerintahan
+              </h3>
+              <p>
+                Akses informasi yang mudah dinilai menjaga kepercayaan
+                masyarakat.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>9 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=17" class="news-item" data-cat="Teknologi">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500" alt="Data terpadu" />
+            <div class="news-info">
+              <span class="cat">Teknologi</span>
+              <h3>
+                Pemanfaatan Data Terpadu Dinilai Bantu Perencanaan Pembangunan
+              </h3>
+              <p>Data yang akurat membantu program tepat sasaran.</p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>9 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=5" class="news-item" data-cat="Teknologi">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700" alt="Teknologi digital" />
+            <div class="news-info">
+              <span class="cat">Teknologi</span>
+              <h3>
+                Transformasi Digital Dinilai Penting untuk Mendukung Pelayanan
+                Publik
+              </h3>
+              <p>
+                Perkembangan teknologi membuka peluang bagi peningkatan
+                pelayanan dan efisiensi pemerintahan.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>9 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=6" class="news-item" data-cat="Politik">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="Diskusi dan rapat" />
+            <div class="news-info">
+              <span class="cat">Politik</span>
+              <h3>
+                Sinergi Antar Lembaga Diharapkan Perkuat Program Pembangunan
+                Nasional
+              </h3>
+              <p>
+                Kerja sama lintas sektor menjadi bagian penting dalam mencapai
+                target pembangunan.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>9 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=7" class="news-item" data-cat="Pendidikan">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700" alt="Pendidikan" />
+            <div class="news-info">
+              <span class="cat">Pendidikan</span>
+              <h3>
+                Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai
+                Pihak
+              </h3>
+              <p>
+                Pemerataan fasilitas dan peningkatan kompetensi tenaga
+                pendidik terus didorong.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>8 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=8" class="news-item" data-cat="Daerah">
+            <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=700" alt="Kota dan pembangunan" />
+            <div class="news-info">
+              <span class="cat">Daerah</span>
+              <h3>
+                Penataan Kawasan Perkotaan Didorong untuk Menciptakan
+                Lingkungan Nyaman
+              </h3>
+              <p>
+                Perencanaan wilayah yang baik menjadi bagian dari pembangunan
+                berkelanjutan.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>8 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=9" class="news-item" data-cat="Ekonomi">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="Ekonomi dan bisnis" />
+            <div class="news-info">
+              <span class="cat">Ekonomi</span>
+              <h3>
+                Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi
+                Digital
+              </h3>
+              <p>
+                Digitalisasi dapat membuka akses pasar yang lebih luas bagi
+                pelaku usaha.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>7 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?id=10" class="news-item" data-cat="Nasional">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700" alt="Forum diskusi" />
+            <div class="news-info">
+              <span class="cat">Nasional</span>
+              <h3>
+                Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                Indonesia
+              </h3>
+              <p>
+                Berbagai pandangan disampaikan untuk mendukung kebijakan yang
+                tepat sasaran.
+              </p>
+              <div class="meta">
+                <span>Harian Momentum</span><span>7 Des 2026</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="empty" id="emptyState">
+          Belum ada berita yang cocok. Coba kata kunci atau kategori lain.
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL DUAL BLOCK 1 (POLITIK & NASIONAL) -->
+    <section class="portal-dual-block" id="pilihan-utama">
+      <div class="portal-dual-grid">
+        <div class="portal-left-area">
+          <div class="portal-bar-heading">
+            <h2>Politik</h2>
+          </div>
+
+          <div class="portal-quad-cards">
+            <a href="detail.html?id=16" class="portal-quad-item">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="" />
+              <div class="portal-quad-shade">
+                <h3>
+                  Keterbukaan Informasi Publik Didorong untuk Perkuat Tata
+                  Kelola Pemerintahan
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=6" class="portal-quad-item">
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700" alt="" />
+              <div class="portal-quad-shade">
+                <h3>
+                  Sinergi Antar Lembaga Diharapkan Perkuat Program Pembangunan
+                  Nasional
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=11" class="portal-quad-item">
+              <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=700" alt="" />
+              <div class="portal-quad-shade">
+                <h3>
+                  Program Pembangunan Infrastruktur Jadi Sorotan Masyarakat
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=1" class="portal-quad-item">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="" />
+              <div class="portal-quad-shade">
+                <h3>
+                  Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan
+                  Kesejahteraan
+                </h3>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="portal-right-area">
+          <div class="portal-bar-heading">
+            <h2>Nasional</h2>
+          </div>
+
+          <div class="portal-circle-feed">
+            <a href="detail.html?id=10" class="portal-circle-row">
+              <div class="portal-circle-pic">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=200" alt="" />
+              </div>
+              <div class="portal-circle-text">
+                <small>7 Des 2026</small>
+                <h4>
+                  Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                  Indonesia
+                </h4>
+              </div>
+            </a>
+
+            <a href="detail.html?id=2" class="portal-circle-row">
+              <div class="portal-circle-pic">
+                <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=200" alt="" />
+              </div>
+              <div class="portal-circle-text">
+                <small>9 Des 2026</small>
+                <h4>
+                  Kolaborasi Pemerintah dan Masyarakat Jadi Kunci Kemajuan
+                  Daerah
+                </h4>
+              </div>
+            </a>
+
+            <a href="detail.html?id=15" class="portal-circle-row">
+              <div class="portal-circle-pic">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=200" alt="" />
+              </div>
+              <div class="portal-circle-text">
+                <small>7 Des 2026</small>
+                <h4>
+                  Kolaborasi Pemerintah dan Masyarakat Perkuat Pembangunan
+                </h4>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFOGRAFIS -->
+    <section class="infografis-showcase" id="infografis">
+      <div class="infografis-line-head">
+        <h2>INFOGRAFIS</h2>
+      </div>
+
+      <div class="infografis-grid">
+        <a href="assets/img/infografis-1.jpg" class="infografis-card"
+          data-title="Janji Diucap, Bukti Diharap: Soal RUU Perampasan Aset">
+          <img src="img/koran-momentum1.jpg" alt="Infografis Janji Diucap, Bukti Diharap" />
+        </a>
+
+        <a href="assets/img/infografis-2.jpg" class="infografis-card"
+          data-title="Daftar UMP 2026 di 21 Provinsi Beserta Besaran Kenaikannya">
+          <img src="img/koran momentum2.jpg" alt="Infografis Daftar UMP 2026" />
+        </a>
+
+        <a href="assets/img/infografis-3.jpg" class="infografis-card"
+          data-title="Butuh Rp51 T untuk Infrastruktur di Wilayah Terdampak Bencana">
+          <img src="img/koran momentum3.jpg" alt="Infografis Butuh Rp51 T untuk Infrastruktur" />
+        </a>
+      </div>
+    </section>
+
+    <!-- MODAL LIGHTBOX (PERBESAR INFOGRAFIS SAAT DIKLIK) -->
+    <div class="infografis-modal" id="infografisModal" aria-hidden="true">
+      <div class="infografis-modal-dialog">
+        <button type="button" class="infografis-modal-close" id="infografisModalClose" aria-label="Tutup">
+          ×
+        </button>
+        <img id="infografisModalImg" src="" alt="" />
+        <p id="infografisModalCaption"></p>
+      </div>
+    </div>
+
+    <!-- RAGAM -->
+    <!-- RAGAM & BANNER PROMO -->
+    <section class="editorial-promo-wrap" id="ragam">
+      <div class="editorial-promo-grid">
+        <!-- KOLOM KIRI: Daftar Berita Ragam -->
+        <div class="editorial-feed-col">
+          <div class="editorial-line-head">
+            <h2>Ragam</h2>
+          </div>
+
+          <div class="editorial-rows">
+            <a href="detail.html?id=7" class="editorial-row-card">
+              <div class="editorial-row-thumb">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500" alt="Pendidikan" />
+              </div>
+              <div class="editorial-row-body">
+                <time class="editorial-row-date">Minggu, 13 Desember 2026</time>
+                <h3>
+                  Ragam: Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai Pihak, dari Fasilitas hingga
+                  Kompetensi
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=12" class="editorial-row-card">
+              <div class="editorial-row-thumb">
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=500" alt="Generasi muda" />
+              </div>
+              <div class="editorial-row-body">
+                <time class="editorial-row-date">Sabtu, 12 Desember 2026</time>
+                <h3>
+                  Ragam: Peran Generasi Muda dalam Mendorong Kemajuan Daerah dan Ekonomi Kreatif
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=10" class="editorial-row-card">
+              <div class="editorial-row-thumb">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=500" alt="Forum diskusi" />
+              </div>
+              <div class="editorial-row-body">
+                <time class="editorial-row-date">Sabtu, 12 Desember 2026</time>
+                <h3>
+                  Ragam: Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan Berkelanjutan
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=4" class="editorial-row-card">
+              <div class="editorial-row-thumb">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500"
+                  alt="Pengembangan ekonomi" />
+              </div>
+              <div class="editorial-row-body">
+                <time class="editorial-row-date">Jumat, 11 Desember 2026</time>
+                <h3>
+                  Ragam: Kolaborasi Pelaku UMKM dan Pemerintah Perluas Akses Pasar Digital
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=3" class="editorial-row-card">
+              <div class="editorial-row-thumb">
+                <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=500"
+                  alt="Infrastruktur daerah" />
+              </div>
+              <div class="editorial-row-body">
+                <time class="editorial-row-date">Kamis, 10 Desember 2026</time>
+                <h3>
+                  Ragam: Penataan Ruang Terbuka Hijau Jadi Fokus Baru Kenyamanan Warga Kota
+                </h3>
+              </div>
+            </a>
+          </div>
+
+          <div class="editorial-more-wrap">
+            <a href="#berita" data-filter="Ragam" class="editorial-more-btn">
+              Selengkapnya
+            </a>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Banner Gambar Lokal -->
+        <aside class="editorial-banner-col">
+          <a href="#" class="editorial-banner-box editorial-banner-square">
+            <img class="iklan" src="img/WhatsApp Image 2026-12-14 at 09.16.32.jpeg" alt="Baca E-Paper Digital" />
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KABAR DAERAH / REGIONAL -->
+    <section class="region-showcase-wrap" id="sorotan-utama">
+      <!-- Header Atas -->
+      <div class="region-showcase-top">
+        <div>
+          <span class="region-eyebrow">DINAMIKA KABUPATEN / KOTA</span>
+          <h2 class="region-main-title">Kabar Daerah</h2>
+          <p class="region-subtitle">
+            Liputan perkembangan infrastruktur, ekonomi daerah, pelayanan warga, dan potensi lokal.
+          </p>
+        </div>
+        <a href="#berita" data-filter="Semua" class="region-more-btn">Selengkapnya ↗</a>
+      </div>
+
+      <!-- Baris Filter Pill Wilayah -->
+      <div class="region-pills-bar" id="regionPills">
+        <button type="button" class="region-pill is-active" data-region="ALL">SEMUA WILAYAH</button>
+        <button type="button" class="region-pill" data-region="Bandar Lampung">Bandar Lampung</button>
+        <button type="button" class="region-pill" data-region="Lampung">Lampung</button>
+        <button type="button" class="region-pill" data-region="Lampung Barat">Lampung Barat</button>
+        <button type="button" class="region-pill" data-region="Lampung Selatan">Lampung Selatan</button>
+        <button type="button" class="region-pill" data-region="Lampung Tengah">Lampung Tengah</button>
+        <button type="button" class="region-pill" data-region="Lampung Timur">Lampung Timur</button>
+        <button type="button" class="region-pill" data-region="Lampung Utara">Lampung Utara</button>
+        <button type="button" class="region-pill" data-region="Mesuji">Mesuji</button>
+        <button type="button" class="region-pill" data-region="Metro">Metro</button>
+        <button type="button" class="region-pill" data-region="Pesisir Barat">Pesisir Barat</button>
+      </div>
+
+      <!-- Grid Konten 2 Kolom -->
+      <div class="region-content-grid">
+        <!-- KOLOM KIRI: Artikel Utama Besar -->
+        <article class="region-lead-col" data-region-item="Pesisir Barat">
+          <a href="detail.html?id=16" class="region-lead-link">
+            <div class="region-lead-thumb">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1000" alt="Narasumber" />
+            </div>
+            <div class="region-loc-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <span>PESISIR BARAT</span>
+            </div>
+            <h3 class="region-lead-heading">
+              Saat Luka Cyberbullying Terus Menghantui Kehidupan Anak
+            </h3>
+            <p class="region-lead-excerpt">
+              MOMENTUM-- Cyberbullying menghantui anak hingga di rumah. Kenali dampak serta cara melindungi korban sejak
+              dini agar tumbuh kembang anak tetap terjaga...
+            </p>
+            <div class="region-item-footer">
+              <span class="region-author">Redaksi</span>
+              <div class="region-stats">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  1 hari lalu
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  431
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- KOLOM KANAN: Daftar 3 Berita Samping dengan Thumbnail Kanan -->
+        <div class="region-side-col">
+          <article class="region-side-item" data-region-item="Bandar Lampung">
+            <a href="detail.html?id=8" class="region-side-link">
+              <div class="region-side-main">
+                <div class="region-side-body">
+                  <span class="region-cat-loc">SOSIAL • BANDAR LAMPUNG</span>
+                  <h4 class="region-side-title">
+                    Kisah Dewi Bangkit dari PHK Lewat Bisnis Merapikan Rumah Orang
+                  </h4>
+                  <p class="region-side-excerpt">
+                    MOMENTUM, BANDAR LAMPUNG-- Niat baik membangun usaha mandiri dari rumah membuka peluang ekonomi baru
+                    bagi warga sekitar...
+                  </p>
+                </div>
+                <div class="region-side-thumb">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" alt="" />
+                </div>
+              </div>
+              <div class="region-item-footer">
+                <span class="region-author">Redaksi</span>
+                <div class="region-stats">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    2 hari lalu
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    62
+                  </span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="region-side-item" data-region-item="Lampung Tengah">
+            <a href="detail.html?id=7" class="region-side-link">
+              <div class="region-side-main">
+                <div class="region-side-body">
+                  <span class="region-cat-loc">PENDIDIKAN • LAMPUNG TENGAH</span>
+                  <h4 class="region-side-title">
+                    Melindungi Anak dari Bullying Dimulai dari Rumah yang Mendengarkan
+                  </h4>
+                  <p class="region-side-excerpt">
+                    MOMENTUM, LAMPUNG TENGAH-- Dukungan keluarga menjadi kunci utama dalam membangun kepercayaan diri
+                    anak di lingkungan sekolah...
+                  </p>
+                </div>
+                <div class="region-side-thumb">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="" />
+                </div>
+              </div>
+              <div class="region-item-footer">
+                <span class="region-author">Redaksi</span>
+                <div class="region-stats">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    2 hari lalu
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    71
+                  </span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="region-side-item" data-region-item="Lampung Selatan">
+            <a href="detail.html?id=6" class="region-side-link">
+              <div class="region-side-main">
+                <div class="region-side-body">
+                  <span class="region-cat-loc">KESEHATAN • LAMPUNG SELATAN</span>
+                  <h4 class="region-side-title">
+                    Mengapa Anak Merundung? Membaca Akar Bullying dari Sisi Kesehatan Mental
+                  </h4>
+                  <p class="region-side-excerpt">
+                    MOMENTUM, LAMPUNG SELATAN-- Pendekatan psikologis dan komunikasi terbuka dinilai efektif menekan
+                    perilaku perundungan remaja...
+                  </p>
+                </div>
+                <div class="region-side-thumb">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="" />
+                </div>
+              </div>
+              <div class="region-item-footer">
+                <span class="region-author">Andi S. Panjaitan</span>
+                <div class="region-stats">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    3 hari lalu
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    50
+                  </span>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- EKONOMI & BANNER KANAN -->
+    <section class="ekonomi-promo-section" id="ekonomi">
+      <div class="ekonomi-promo-layout">
+        <!-- KOLOM KIRI: Header + 1 Berita Utama + 2 Berita Pendamping + Tombol Selengkapnya -->
+        <div class="ekonomi-news-col">
+          <div class="ekonomi-line-head">
+            <h2>EKONOMI</h2>
+          </div>
+
+          <div class="ekonomi-split-grid">
+            <!-- Berita Utama Kiri -->
+            <a href="detail.html?id=9" class="ekonomi-lead-card">
+              <div class="ekonomi-lead-img">
+                <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900"
+                  alt="Gubernur BI Ungkap Pesan Prabowo" />
+              </div>
+              <time class="ekonomi-date">Selasa, 8 Desember 2026</time>
+              <h3>
+                EKONOMI : Gubernur BI Ungkap Pesan Prabowo soal Dolar AS Tembus Rp 18.400
+              </h3>
+            </a>
+
+            <!-- 2 Berita Pendamping Kanan -->
+            <div class="ekonomi-side-list">
+              <a href="detail.html?id=13" class="ekonomi-side-card">
+                <div class="ekonomi-side-thumb">
+                  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400"
+                    alt="OJK Cabut Izin 3 BPR" />
+                </div>
+                <div class="ekonomi-side-info">
+                  <time class="ekonomi-date">Selasa, 8 Desember 2026</time>
+                  <h4>
+                    EKONOMI : OJK Cabut Izin 3 BPR Sepanjang November, Ini Daftarnya
+                  </h4>
+                </div>
+              </a>
+
+              <a href="detail.html?id=4" class="ekonomi-side-card">
+                <div class="ekonomi-side-thumb">
+                  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400"
+                    alt="PTPN I Perkuat Komunikasi Korporasi" />
+                </div>
+                <div class="ekonomi-side-info">
+                  <time class="ekonomi-date">Rabu, 2 Desember 2026</time>
+                  <h4>
+                    BISNIS : PTPN I Perkuat Komunikasi Korporasi Agar TJSL Berdampak
+                  </h4>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="ekonomi-more-wrap">
+            <a href="#berita" data-filter="Ekonomi" class="ekonomi-more-btn">
+              Selengkapnya
+            </a>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Banner Gambar Lokal -->
+        <aside class="ekonomi-banner-col">
+          <a href="#" class="ekonomi-banner-card">
+            <img src="img/WhatsApp Image 2026-12-14 at 09.17.35.jpeg"Informasi Ucapan dan Promosi" />
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NEWS NETWORK SECTION -->
+    <section class="news-network-section">
+      <div class="network-layout-grid">
+        <div class="network-left-col">
+          <div class="section-header-line">
+            <h2>Politik</h2>
+          </div>
+
+          <div class="photo-card-grid">
+            <a href="detail.html?id=16" class="photo-overlay-card">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="" />
+              <div class="overlay-caption">
+                <h3>
+                  Keterbukaan Informasi Publik Didorong untuk Perkuat Tata
+                  Kelola Pemerintahan
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=6" class="photo-overlay-card">
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700" alt="" />
+              <div class="overlay-caption">
+                <h3>
+                  Sinergi Antar Lembaga Diharapkan Perkuat Program Pembangunan
+                  Nasional
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=11" class="photo-overlay-card">
+              <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=700" alt="" />
+              <div class="overlay-caption">
+                <h3>
+                  Program Pembangunan Infrastruktur Jadi Sorotan Masyarakat
+                </h3>
+              </div>
+            </a>
+
+            <a href="detail.html?id=1" class="photo-overlay-card">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="" />
+              <div class="overlay-caption">
+                <h3>
+                  Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan
+                  Kesejahteraan
+                </h3>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="network-right-col">
+          <div class="section-header-line">
+            <h2>Nasional</h2>
+          </div>
+
+          <div class="avatar-article-list">
+            <a href="detail.html?id=10" class="avatar-article-item">
+              <div class="avatar-thumb">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=200" alt="" />
+              </div>
+              <div class="avatar-content">
+                <small>7 Des 2026</small>
+                <h4>
+                  Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                  Indonesia
+                </h4>
+              </div>
+            </a>
+
+            <a href="detail.html?id=2" class="avatar-article-item">
+              <div class="avatar-thumb">
+                <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=200" alt="" />
+              </div>
+              <div class="avatar-content">
+                <small>9 Des 2026</small>
+                <h4>
+                  Kolaborasi Pemerintah dan Masyarakat Jadi Kunci Kemajuan
+                  Daerah
+                </h4>
+              </div>
+            </a>
+
+            <a href="detail.html?id=15" class="avatar-article-item">
+              <div class="avatar-thumb">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=200" alt="" />
+              </div>
+              <div class="avatar-content">
+                <small>7 Des 2026</small>
+                <h4>
+                  Kolaborasi Pemerintah dan Masyarakat Perkuat Pembangunan
+                </h4>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BERITA TERKINI CAROUSEL -->
+    <section class="latest-strip-section" id="terkini">
+      <!-- Judul Tengah dengan Garis Kiri-Kanan -->
+      <div class="latest-center-divider">
+        <h2>Berita Terkini</h2>
+      </div>
+
+      <!-- Wrapper Carousel -->
+      <div class="latest-carousel-box">
+        <button type="button" class="latest-nav-arrow latest-arrow-prev" id="latestPrevBtn" aria-label="Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="latest-cards-track" id="latestCardsTrack">
+          <a href="detail.html?id=1" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"
+                alt="Pemerintah dorong pemerataan pembangunan" />
+            </div>
+            <h3>
+              Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan Kesejahteraan
+            </h3>
+          </a>
+
+          <a href="detail.html?id=16" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600"
+                alt="Keterbukaan Informasi Publik" />
+            </div>
+            <h3>
+              Keterbukaan Informasi Publik Didorong untuk Perkuat Tata Kelola
+            </h3>
+          </a>
+
+          <a href="detail.html?id=5" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600"
+                alt="Transformasi Digital" />
+            </div>
+            <h3>
+              Transformasi Digital Dinilai Penting untuk Mendukung Pelayanan Publik
+            </h3>
+          </a>
+
+          <a href="detail.html?id=10" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600"
+                alt="Forum Diskusi Publik" />
+            </div>
+            <h3>
+              Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan Indonesia
+            </h3>
+          </a>
+
+          <a href="detail.html?id=4" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600"
+                alt="Investasi dan Pengembangan Ekonomi" />
+            </div>
+            <h3>
+              Investasi dan Pengembangan Ekonomi Diharapkan Buka Peluang Baru
+            </h3>
+          </a>
+
+          <a href="detail.html?id=3" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=600"
+                alt="Pembangunan Infrastruktur Daerah" />
+            </div>
+            <h3>
+              Pembangunan Infrastruktur Daerah Terus Menjadi Prioritas
+            </h3>
+          </a>
+
+          <a href="detail.html?id=7" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600"
+                alt="Peningkatan Kualitas Pendidikan" />
+            </div>
+            <h3>
+              Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai Pihak
+            </h3>
+          </a>
+
+          <a href="detail.html?id=9" class="latest-slide-card">
+            <div class="latest-card-media">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Pelaku Usaha Lokal" />
+            </div>
+            <h3>
+              Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi Digital
+            </h3>
+          </a>
+        </div>
+
+        <button type="button" class="latest-nav-arrow latest-arrow-next" id="latestNextBtn" aria-label="Berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="tentang">
+    <div class="container footer-inner">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <img src="logo_momentum.png" alt="Harian Momentum" class="footer-logo" />
+          <p class="footer-about">
+            Jl. Imam Bonjol No. 41, Suka Jawa, Kec. Tanjung Karang Barat, Kota
+            Bandar Lampung, Lampung 35127
+          </p>
+        </div>
+        <ul class="ft-col" id="redaksi">
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#redaksi">Redaksi</a></li>
+          <li><a href="#kode-etik">Kode Etik</a></li>
+          <li><a href="#karir">Karir</a></li>
+          <li><a href="#sitemap">Sitemap</a></li>
+        </ul>
+        <ul class="ft-col">
+          <li><a href="#pedoman">Pedoman Media Siber</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#pengaduan">Form Pengaduan</a></li>
+          <li><a href="#koreksi">Hak Jawab dan Koreksi Berita</a></li>
+          <li><a href="#disclaimer">Disclaimer</a></li>
+        </ul>
+        <div class="ft-support">
+          <h4>Support</h4>
+          <div class="ft-support-box">
+            <svg class="footer-badge" viewBox="0 0 48 56" aria-label="Trusted">
+              <path d="M24 2 4 10v16c0 14 9 24 20 28 11-4 20-14 20-28V10z" fill="#2f5bea" />
+              <path d="M15 28l7 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <span>
+              Ada masukan atau koreksi?
+              <a href="#kontak">Hubungi Redaksi</a>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="ft-bottom" id="kontak">
+        <div class="copyright">
+          Copyright © 2026 Harian Momentum. All Right Reserved.
+        </div>
+        <div class="social-icons">
+          <a href="#" style="background: #111" aria-label="X">X</a>
+          <a href="#" style="background: #e1306c" aria-label="Instagram">IG</a>
+          <a href="#" style="background: #000" aria-label="TikTok">♪</a>
+          <a href="#" style="background: #3b5998" aria-label="Facebook">f</a>
+          <a href="#" style="background: #ff0000" aria-label="YouTube">▶</a>
+          <a href="#" style="background: #25d366" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DARK/LIGHT MODE -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const themeToggleBtn = document.getElementById("themeToggle");
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+          const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", nextTheme);
+          localStorage.setItem("momentum-theme", nextTheme);
+        });
+      }
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
