@@ -3,8 +3,8 @@
   --blue-2: #1749b5;
   --blue-dark: #061f63;
   --blue-soft: #eaf0ff;
-  --red: #a52a35;
-  --teal: #007791;
+  --red: #061f63;
+  --teal: #1749b5;
   --text: #1c2333;
   --heading: #111111;
   --muted: #6b7488;
@@ -31,8 +31,8 @@
   --blue-2: #7aa2ff;
   --blue-dark: #e2e8f0;
   --blue-soft: #1e293b;
-  --red: #f25f6c;
-  --teal: #38bdf8;
+  --red: #1749b5;
+  --teal: #e2e8f0;
   --text: #e2e8f0;
   --heading: #f8fafc;
   --muted: #94a3b8;
@@ -397,7 +397,6 @@ ul {
 }
 
 @keyframes bob {
-
   0%,
   100% {
     transform: translateY(0);
@@ -492,7 +491,7 @@ ul {
   flex-wrap: wrap;
 }
 
-.meta span+span::before {
+.meta span + span::before {
   content: "•";
   margin-right: 8px;
   color: var(--red);
@@ -1234,10 +1233,12 @@ ul {
 .portal-quad-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(0, 0, 0, 0.9) 0%,
-      rgba(0, 0, 0, 0.35) 55%,
-      transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 100%
+  );
   display: flex;
   align-items: flex-end;
   padding: 14px;
@@ -1322,7 +1323,8 @@ ul {
   content: "";
   position: absolute;
   inset: -20px;
-  background: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200") center/cover;
+  background: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200")
+    center/cover;
   filter: blur(18px) brightness(0.6);
   transform: scale(1.1);
 }
@@ -1331,9 +1333,11 @@ ul {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg,
-      rgba(6, 31, 99, 0.85),
-      rgba(9, 47, 145, 0.45));
+  background: linear-gradient(
+    135deg,
+    rgba(6, 31, 99, 0.85),
+    rgba(9, 47, 145, 0.45)
+  );
 }
 
 .feed-banner,
@@ -1364,10 +1368,12 @@ ul {
 .feed-banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(6, 31, 99, 0.95) 0%,
-      rgba(6, 31, 99, 0.45) 50%,
-      transparent 80%);
+  background: linear-gradient(
+    to top,
+    rgba(6, 31, 99, 0.95) 0%,
+    rgba(6, 31, 99, 0.45) 50%,
+    transparent 80%
+  );
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2276,10 +2282,12 @@ ul {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(0, 0, 0, 0.8) 0%,
-      rgba(0, 0, 0, 0.25) 45%,
-      transparent 70%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    transparent 70%
+  );
 }
 
 .foto-badge {
@@ -2389,10 +2397,12 @@ ul {
 .overlay-caption {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(0, 0, 0, 0.9) 0%,
-      rgba(0, 0, 0, 0.35) 55%,
-      transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 100%
+  );
   display: flex;
   align-items: flex-end;
   padding: 14px;
@@ -2899,7 +2909,7 @@ ul {
   bottom: 0;
   min-width: 240px;
   padding: 7px 24px;
-  background: #006687;
+  background: #1749b5;
   color: #ffffff;
   font-family: var(--font-main, "DM Sans", sans-serif);
   font-size: 15px;

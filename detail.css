@@ -3,8 +3,8 @@
   --blue-2: #1749b5;
   --blue-dark: #061f63;
   --blue-soft: #eaf0ff;
-  --red: #a52a35;
-  --teal: #007791;
+  --red: #061f63;
+  --teal: #1749b5;
   --text: #1c2333;
   --heading: #111111;
   --muted: #6b7488;
@@ -28,8 +28,8 @@
   --blue-2: #7aa2ff;
   --blue-dark: #e2e8f0;
   --blue-soft: #1e293b;
-  --red: #f25f6c;
-  --teal: #38bdf8;
+  --red: #1749b5;
+  --teal: #1749b5;
   --text: #e2e8f0;
   --heading: #f8fafc;
   --muted: #94a3b8;
@@ -1005,7 +1005,7 @@ ul {
   bottom: 0;
   min-width: 240px;
   padding: 7px 24px;
-  background: #006687;
+  background: #061f63;
   color: #ffffff;
   font-family: var(--font-main, "DM Sans", sans-serif);
   font-size: 15px;
