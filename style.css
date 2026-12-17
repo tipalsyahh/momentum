@@ -282,7 +282,7 @@ ul {
 
 /* ============ NAVBAR ============ */
 .navbar {
-  background: var(--surface);
+  background: #061f63;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -314,7 +314,7 @@ ul {
   padding: 16px 15px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--text);
+  color: #ffff;
   text-transform: uppercase;
   transition: 0.2s;
 }
@@ -326,14 +326,14 @@ ul {
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--red);
+  background: #ffff;
   transform: scaleX(0);
   transition: 0.25s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--red);
+  color: #ffff;
 }
 
 .nav-links a:hover::after,
