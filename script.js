@@ -526,3 +526,48 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("resize", checkFooterCollision, { passive: true });
     checkFooterCollision();
   })();
+
+  // ============ HERO MAIN CAROUSEL OTOMATIS (3 SLIDE) ============
+  (function () {
+    const carousel = document.getElementById("heroMainCarousel");
+    if (!carousel) return;
+
+    const slides = carousel.querySelectorAll(".hero-main-feature");
+    const dots = carousel.querySelectorAll("#heroMainDots button");
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    let timer = null;
+
+    function showSlide(index) {
+      slides[current].classList.remove("is-active");
+      if (dots[current]) dots[current].classList.remove("is-active");
+
+      current = (index + slides.length) % slides.length;
+
+      slides[current].classList.add("is-active");
+      if (dots[current]) dots[current].classList.add("is-active");
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(() => showSlide(current + 1), 4500);
+    }
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSlide(i);
+        startAuto();
+      });
+    });
+
+    carousel.addEventListener("mouseenter", stopAuto);
+    carousel.addEventListener("mouseleave", startAuto);
+
+    startAuto();
+  })();

@@ -3223,6 +3223,251 @@ ul {
   color: var(--red);
 }
 
+/* ============ CAROUSEL OTOMATIS 3 BERITA UTAMA ============ */
+.hero-main-carousel {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hero-main-carousel .hero-main-feature {
+  display: none;
+  animation: heroMainFade 0.45s ease;
+}
+
+.hero-main-carousel .hero-main-feature.is-active {
+  display: block;
+}
+
+@keyframes heroMainFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-main-dots {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+
+.hero-main-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: 0.25s ease;
+}
+
+.hero-main-dots button.is-active {
+  width: 24px;
+  border-radius: 99px;
+  background: #ffffff;
+}
+
+/* ============ HERO MAIN FEATURE (JUDUL DI DALAM GAMBAR) ============ */
+.hero-main-feature {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hero-main-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  overflow: hidden;
+  background: var(--blue-soft);
+}
+
+/* Lapisan gradasi gelap di bagian bawah gambar agar teks putih terbaca jelas */
+.hero-main-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.hero-main-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.hero-main-feature:hover .hero-main-media img {
+  transform: scale(1.03);
+}
+
+/* Posisikan judul di dalam gambar bagian bawah */
+.hero-main-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 24px 22px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.28;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: color 0.2s ease;
+}
+
+.hero-main-feature:hover .hero-main-title {
+  color: #ffd6d6;
+}
+
+/* ============ 3 SUB-BERITA DI BAWAH HEADLINE ============ */
+.hero-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-sub-item {
+  padding: 0 16px;
+  border-right: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+
+.hero-sub-item:first-child {
+  padding-left: 0;
+}
+
+.hero-sub-item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.hero-sub-item h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--heading);
+  transition: color 0.2s ease;
+}
+
+.hero-sub-item:hover h3 {
+  color: var(--red);
+}
+
+/* ============ BADGE BIRU TUA KECIL (M+) ============ */
+.hero-plus-badge {
+  display: inline-block;
+  background: #061f63;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+
+/* ============ KOLOM KANAN: ARTIKEL TERBARU ============ */
+.hero-lead-sidebar {
+  min-width: 0;
+}
+
+.hero-latest-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-latest-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.hero-latest-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-latest-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+
+.hero-latest-item:last-child {
+  border-bottom: none;
+}
+
+.hero-latest-thumb {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--blue-soft);
+}
+
+.hero-latest-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.hero-latest-item:hover .hero-latest-thumb img {
+  transform: scale(1.06);
+}
+
+.hero-latest-item h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--heading);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.hero-latest-item:hover h4 {
+  color: var(--red);
+}
+
 @media (max-width: 900px) {
   .latest-cards-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -3356,7 +3601,6 @@ ul {
 }
 
 @media (max-width: 768px) {
-
   .network-layout-grid,
   .photo-card-grid,
   .portal-dual-grid,
@@ -3379,11 +3623,11 @@ ul {
     gap: 4px;
   }
 
-  .header-content>a:first-child {
+  .header-content > a:first-child {
     flex: 0 0 auto;
   }
 
-  .header-content>a:first-child .logo {
+  .header-content > a:first-child .logo {
     width: 175px !important;
     max-width: none !important;
     height: auto;
@@ -3548,7 +3792,7 @@ ul {
     padding: 4px 0;
   }
 
-  .drawer-list+.drawer-list {
+  .drawer-list + .drawer-list {
     border-top: 1px solid var(--border);
   }
 
@@ -3633,6 +3877,29 @@ ul {
 
   .main-content {
     padding-top: 14px;
+  }
+
+  .hero-main-title {
+    padding: 14px 16px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .hero-sub-grid {
+    grid-template-columns: 1fr;
+    margin-top: 14px;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .hero-sub-item {
+    padding: 12px 0;
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-sub-item h3 {
+    font-size: 14.5px;
   }
 
   .hero-lead-heading {
@@ -3882,7 +4149,6 @@ ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .hero-lead-section *,
   .trending-widget-box,
   .trending-widget-box *,
