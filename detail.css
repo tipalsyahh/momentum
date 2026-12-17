@@ -1293,7 +1293,7 @@ ul {
     font-size: 14px;
     font-weight: 500;
     text-transform: none;
-    color: var(--heading);
+    color: #ffff;
   }
 
   .article {

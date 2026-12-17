@@ -3855,12 +3855,12 @@ ul {
     font-weight: 500;
     text-transform: none;
     border-top: none;
-    color: var(--heading);
+    color: #ffff;
   }
 
   .nav-links a.active {
     font-weight: 700;
-    color: var(--heading);
+    color: #ffff;
   }
 
   .nav-links a::after {
